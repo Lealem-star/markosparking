@@ -11,41 +11,50 @@ const { notFound, errorMiddleware } = require('./middleware');
 const app = express();
 const port = process.env.PORT || 4000;
 // CORS configuration - Apply BEFORE routes to handle preflight requests
-const allowedOrigins = [
+const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
+
+const envOrigins = [process.env.FRONTEND_URL, process.env.CORS_ORIGINS]
+    .filter(Boolean)
+    .flatMap((value) => value.split(','))
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
+const allowedOrigins = new Set([
     'http://localhost:3000',
     'http://localhost:3001',
     'http://localhost:5173',
     'https://tanapark.vercel.app',
     'https://markospark.vercel.app',
+    'https://markosparking.vercel.app',
+    'https://enkupark.vercel.app',
     'https://enkuparking.vercel.app',
-    process.env.FRONTEND_URL
-].filter(Boolean); // Remove undefined values
+    ...envOrigins,
+]);
+
+const isOriginAllowed = (origin) => {
+    if (!origin || process.env.NODE_ENV !== 'production') {
+        return true;
+    }
+    return allowedOrigins.has(normalizeOrigin(origin));
+};
 
 const corsOptions = {
     origin: function (origin, callback) {
-        // Allow requests with no origin (like mobile apps or curl requests)
-        if (!origin) return callback(null, true);
-        
-        // In development, allow all origins
-        if (process.env.NODE_ENV !== 'production') {
+        if (isOriginAllowed(origin)) {
             return callback(null, true);
         }
-        
-        // In production, check against allowed origins
-        if (allowedOrigins.indexOf(origin) !== -1) {
-            callback(null, true);
-        } else {
-            console.warn(`CORS blocked origin: ${origin}`);
-            callback(new Error('Not allowed by CORS'));
-        }
+        console.warn(`CORS blocked origin: ${origin}`);
+        return callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
-    exposedHeaders: ['Content-Range', 'X-Content-Range']
+    exposedHeaders: ['Content-Range', 'X-Content-Range'],
+    optionsSuccessStatus: 204,
 };
 
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Set body-parser
 app.use(bodyParser.urlencoded({ extended: true }))
@@ -66,16 +75,11 @@ const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
         origin: (origin, callback) => {
-            // Allow requests with no origin (mobile apps, curl)
-            if (!origin || process.env.NODE_ENV !== 'production') {
+            if (isOriginAllowed(origin)) {
                 return callback(null, true);
             }
-            if (allowedOrigins.indexOf(origin) !== -1) {
-                callback(null, true);
-            } else {
-                console.warn(`Socket.IO CORS blocked origin: ${origin}`);
-                callback(new Error('Not allowed by CORS'));
-            }
+            console.warn(`Socket.IO CORS blocked origin: ${origin}`);
+            return callback(new Error('Not allowed by CORS'));
         },
         methods: ['GET', 'POST'],
         credentials: true
