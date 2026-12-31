@@ -1,8 +1,8 @@
-## MarkosPark 🚗💨
-MarkosPark is a platform designed to help parking valets manage their services efficiently within the community.
+## EnkuParking 🚗💨
+EnkuParking is a platform designed to help parking valets manage their services efficiently within the community.
 
 ## Objective 🎯 
-MarkosPark aims to help parking valets by:
+EnkuParking aims to help parking valets by:
 Providing tools for effective service management
 Streamlining communication and management processes
 

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import markosLogo from '../../assets/Markos.png';
+import enkuParkingLogo from '../../assets/enkuparking-icon.png';
 import '../../styles/appLoadingScreen.scss';
 
 const CAR_TYPES = ['tripod', 'automobile', 'truck', 'trailer', 'special_vehicles'];
@@ -101,7 +101,7 @@ const AppLoadingScreen = ({ messageKey = 'loadingScreen.preparingWorkspace' }) =
 
             <div className="app-loader-content">
                 <div className="app-loader-logo-wrap">
-                    <img src={markosLogo} alt="" className="app-loader-logo" />
+                    <img src={enkuParkingLogo} alt="" className="app-loader-logo" />
                     <span className="app-loader-ring" aria-hidden="true" />
                 </div>
 

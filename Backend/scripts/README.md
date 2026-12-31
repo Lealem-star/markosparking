@@ -21,7 +21,7 @@ node scripts/seedAdmin.js
 ### Default Credentials
 
 The default system admin credentials are:
-- **Email:** `admin@markospark.com`
+- **Email:** `admin@enkuparking.com`
 - **Password:** `Admin@123`
 
 ⚠️ **IMPORTANT:** 

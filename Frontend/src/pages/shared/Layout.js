@@ -6,7 +6,7 @@ import { clearAuthSession } from '../../api/authSession';
 import { isStaffShellRole, isValetRole } from '../../constants/roles';
 import { getParkingOfficerRoutePath, getStaffRoutePath } from '../../utils/rolePaths';
 import { Mail } from "lucide-react";
-import markosLogo from '../../assets/Markos.png';
+import enkuParkingLogo from '../../assets/enkuparking-icon.png';
 import partnerLogo from '../../assets/image.png';
 import '../../styles/layout.scss';
 
@@ -30,11 +30,11 @@ const Layout = () => {
 
     return (
         <div className="main-container">
-            <nav className="markospark-nav">
+            <nav className="enkuparking-nav">
                 <div className="nav-inner">
                     <Link className="nav-brand" to="/">
-                        <img src={markosLogo} alt="" className="nav-brand-icon" />
-                        <span className="nav-brand-name">MarkosPark</span>
+                        <img src={enkuParkingLogo} alt="" className="nav-brand-icon" />
+                        <span className="nav-brand-name">EnkuParking</span>
                     </Link>
 
                     {user && (
@@ -79,7 +79,7 @@ const Layout = () => {
             </main>
 
             {!isHome && (
-                <footer className="markospark-footer">
+                <footer className="enkuparking-footer">
                     <p>Copyright &copy; 2026 by Enqopa Technologies Plc</p>
                     <a href="mailto:enqopatechplc@gmail.com" aria-label="Email">
                         <Mail size={18} />

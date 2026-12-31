@@ -17,6 +17,7 @@ const allowedOrigins = [
     'http://localhost:5173',
     'https://tanapark.vercel.app',
     'https://markospark.vercel.app',
+    'https://enkuparking.vercel.app',
     process.env.FRONTEND_URL
 ].filter(Boolean); // Remove undefined values
 

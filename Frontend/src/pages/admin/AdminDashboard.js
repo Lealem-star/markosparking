@@ -108,7 +108,7 @@ const AdminDashboard = () => {
         <>
             <DashboardShell
                 shellClassName="admin-dashboard"
-                logoText="markos parking"
+                logoText="enkuparking"
                 mobileSidebarLogoText={roleLabel}
                 menuItems={menuItems}
                 isActive={isActive}

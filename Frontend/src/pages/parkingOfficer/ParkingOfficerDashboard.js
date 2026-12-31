@@ -92,9 +92,9 @@ const ParkingOfficerDashboard = () => {
     return (
         <DashboardShell
             shellClassName={`valet-dashboard ${lightMode ? '' : 'valet-dashboard--dark'}`}
-            logoText="MARKOS PARKING"
-            mobileLogoText="MARKOS PARKING"
-            mobileSidebarLogoText="markos parking"
+            logoText="ENKUPARKING"
+            mobileLogoText="ENKUPARKING"
+            mobileSidebarLogoText="enkuparking"
             menuItems={menuItems}
             isActive={isActive}
             onNavigate={navigate}
