@@ -7,13 +7,13 @@ $enkuparking-border: #e2e8f0;
 .home-splash {
     position: relative;
     flex: 1;
-    min-height: calc(100vh - 52px);
+    min-height: 100vh;
     background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 55%, #f1f5f9 100%);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 0.5rem 1rem 2rem;
+    padding: 1.5rem 1rem 2rem;
 }
 
 .home-content {

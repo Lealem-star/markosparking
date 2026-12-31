@@ -30,49 +30,51 @@ const Layout = () => {
 
     return (
         <div className="main-container">
-            <nav className="enkuparking-nav">
-                <div className="nav-inner">
-                    <Link className="nav-brand" to="/">
-                        <img src={enkuParkingLogo} alt="" className="nav-brand-icon" />
-                        <span className="nav-brand-name">EnkuParking</span>
-                    </Link>
+            {!isHome && (
+                <nav className="enkuparking-nav">
+                    <div className="nav-inner">
+                        <Link className="nav-brand" to="/">
+                            <img src={enkuParkingLogo} alt="" className="nav-brand-icon" />
+                            <span className="nav-brand-name">EnkuParking</span>
+                        </Link>
 
-                    {user && (
-                        <ul className="nav-links">
-                            {isStaffShellRole(user.type) && (
+                        {user && (
+                            <ul className="nav-links">
+                                {isStaffShellRole(user.type) && (
+                                    <li>
+                                        <Link to={getStaffRoutePath(user.type, 'dashboard')}>{t('navigation.adminDashboard')}</Link>
+                                    </li>
+                                )}
+                                {isValetRole(user.type) && (
+                                    <li>
+                                        <Link to={getParkingOfficerRoutePath('dashboard')}>{t('navigation.parkingOfficerDashboard')}</Link>
+                                    </li>
+                                )}
                                 <li>
-                                    <Link to={getStaffRoutePath(user.type, 'dashboard')}>{t('navigation.adminDashboard')}</Link>
+                                    <Link to="/profile" className="nav-profile">
+                                        {user?.name?.[0]?.toUpperCase() || '?'}
+                                    </Link>
                                 </li>
-                            )}
-                            {isValetRole(user.type) && (
                                 <li>
-                                    <Link to={getParkingOfficerRoutePath('dashboard')}>{t('navigation.parkingOfficerDashboard')}</Link>
+                                    <button type="button" className="nav-logout-btn" onClick={handleLogout}>
+                                        {t('common.logout')}
+                                    </button>
                                 </li>
-                            )}
-                            <li>
-                                <Link to="/profile" className="nav-profile">
-                                    {user?.name?.[0]?.toUpperCase() || '?'}
-                                </Link>
-                            </li>
-                            <li>
-                                <button type="button" className="nav-logout-btn" onClick={handleLogout}>
-                                    {t('common.logout')}
-                                </button>
-                            </li>
-                        </ul>
-                    )}
+                            </ul>
+                        )}
 
-                    {!user && (
-                        <div className="nav-partner">
-                            <img
-                                src={partnerLogo}
-                                alt="Bahir Dar City Administration"
-                                className="nav-partner-logo"
-                            />
-                        </div>
-                    )}
-                </div>
-            </nav>
+                        {!user && (
+                            <div className="nav-partner">
+                                <img
+                                    src={partnerLogo}
+                                    alt="Bahir Dar City Administration"
+                                    className="nav-partner-logo"
+                                />
+                            </div>
+                        )}
+                    </div>
+                </nav>
+            )}
 
             <main>
                 <Outlet />

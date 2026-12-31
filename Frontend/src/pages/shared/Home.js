@@ -199,7 +199,6 @@ function Home() {
         </div>
 
         <div className="home-credits">
-          <p>{t('splash.poweredBy')}</p>
           <p>{t('splash.developedBy')}</p>
         </div>
       </div>
